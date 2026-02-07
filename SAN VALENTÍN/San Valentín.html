@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>¿Quieres ser mi San Valentín?</title>
+
+<!-- FUENTES DE APOYO -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        background: linear-gradient(135deg, #ff4d6d, #ff8fab);
+        font-family: 'Poppins', sans-serif;
+        color: white;
+    }
+
+    /* ===== PANTALLA INICIAL (CON SCROLL) ===== */
+    #inicio {
+        min-height: 100vh;
+        padding-bottom: 60px;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.15);
+        max-width: 600px;
+        margin: 60px auto;
+        padding: 40px;
+        border-radius: 25px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 3em;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        font-size: 2.3em;
+    }
+
+    p {
+        font-size: 1.15em;
+        line-height: 1.6;
+    }
+
+    img {
+        width: 100%;
+        border-radius: 20px;
+        margin: 20px 0;
+    }
+
+    button {
+        background: white;
+        color: #ff4d6d;
+        border: none;
+        padding: 15px 30px;
+        font-size: 1.1em;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 15px;
+    }
+
+    /* ===== PANTALLA AMOR ===== */
+    #amor {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(135deg, #6a0dad, #9b4dff);
+        text-align: center;
+        overflow-y: auto;
+        padding-bottom: 60px;
+    }
+
+    #amor img {
+        width: 280px;
+        margin-top: 60px;
+    }
+
+    #teamo {
+        margin-top: 25px;
+        font-family: Bahnschrift, "Bahnschrift SemiBold", sans-serif;
+        font-size: 5.5em;
+        color: #ffd6ff;
+        text-shadow:
+            -3px -3px 0 #000,
+             3px -3px 0 #000,
+            -3px  3px 0 #000,
+             3px  3px 0 #000;
+    }
+
+    #mensaje {
+        max-width: 600px;
+        margin: 30px auto;
+        font-family: "Bradley Hand ITC", cursive;
+        font-size: 1.6em;
+        background: rgba(255,255,255,0.15);
+        padding: 25px;
+        border-radius: 20px;
+        line-height: 1.6;
+    }
+
+    /* ===== PANTALLA ROJA ===== */
+    #casi {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(135deg, #b00020, #ff1744);
+        text-align: center;
+        padding-top: 60px;
+    }
+
+    #casi h1 {
+        font-size: 3em;
+    }
+
+    #casi img {
+        width: 280px;
+        margin: 30px 0;
+    }
+</style>
+</head>
+
+<body>
+
+<audio id= "música" autoplay loop>
+    <source src="yoko.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ===== INICIO ===== -->
+<div id="inicio">
+    <div class="card">
+        <h1>Para una personita muy especial 💖</h1>
+
+        <p>
+            Desde que llegaste a mi vida, todo mejoró.
+            Contigo el tiempo se me pasa volando y el 
+            lugar donde siempre quiero estar es a tu lado.
+        </p>
+
+        <img src="nosotros.png" alt="Nosotros 💕">
+
+        <h2>¿Quieres ser mi San Valentín? 💘</h2>
+
+        <button onclick="obvio()">Obvio que sí 💖</button>
+        <button onclick="si()">Sí 💕</button>
+    </div>
+</div>
+
+<!-- ===== AMOR ===== -->
+<div id="amor">
+    <img src="snoopy.png" alt="Snoopy enamorado 💜">
+    <div id="teamo">TE AMO ISA</div>
+
+    <!-- ✍️ MENSAJE PARA ELLA (EDITA ESTE TEXTO) -->
+    <div id="mensaje">
+        Isa,  
+        eres una persona muuuy especial en mi vida.  
+        Es tanto lo que has generado en mí que todos los 
+		días espero al momento de poder verte, es cuando me 
+		siento completo, estas siempre en mi cabeza, espero y 
+		eso no te canse, porque espero y estes mucho tiempo en 
+		ella, no hay palabras que puedan explicar todo lo que 
+		me haces sentir, es por ello por lo que procuro demostrarlo 
+		mediante actos y puedas notar lo mucho que te amo, y lo 
+		importante que eres para mí, espero y dures mucho en mi 
+		vida, conchita de vainilla, como diría alguien que me 
+		gusta mucho, te quiero un chilango.
+		Esto es un pequeño presente que quiero darte, y espero 
+		te guste mucho.
+		Gracias por estar conmigo, por tu sonrisa, por tu forma de ser.  
+        Te amo muchísimo, quiero y espero compartir muchos momentos contigo 💕
+    </div>
+</div>
+
+<!-- ===== CASI ===== -->
+<div id="casi">
+    <h1>¿Por qué no le diste a<br>“Obvio que sí”? </h1>
+    <img src="regano.png" alt="OIEEEE">
+    <br>
+    <button onclick="volver()">Ok, ahora sí 💕</button>
+</div>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("amor")) {
+        document.getElementById("inicio").style.display = "none";
+        document.getElementById("amor").style.display = "block";
+    }
+
+    if (params.get("casi")) {
+        document.getElementById("inicio").style.display = "none";
+        document.getElementById("casi").style.display = "block";
+    }
+
+    function obvio() {
+        window.location.href = "?amor=1";
+    }
+
+    function si() {
+	const musica = document.getElementById("musica");
+	musica.pause();
+	musica.currentTime = 0;
+    window.location.href = "?casi=1";
+    }
+
+    function volver() {
+        window.location.href = window.location.pathname;
+    }
+</script>
+
+</body>
+</html>
